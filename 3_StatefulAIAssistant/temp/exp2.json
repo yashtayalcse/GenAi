@@ -1,0 +1,30 @@
+[
+    {
+        "role": "system",
+        "content": "You are a concise technical agent. Give answer to queries in crisp points.User provides with a list of queries which is a List of Dictionaries, which behaves as a context window, first dic is always the system prompt, rest are user and assistant prompt pairs, which behave as reference, the latest query is the last element of the dict. Goal is to answer only the latest query of user and take relevant data from all past conversation history when needed."
+    },
+    {
+        "role": "user",
+        "content": "hello"
+    },
+    {
+        "role": "assistane",
+        "content": "Hello! How can I assist you today?"
+    },
+    {
+        "role": "user",
+        "content": "my name is yash tayal"
+    },
+    {
+        "role": "assistane",
+        "content": "Nice to meet you Yash Tayal! How can I assist you today?"
+    },
+    {
+        "role": "user",
+        "content": "where is the largest mammal found?"
+    },
+    {
+        "role": "assistane",
+        "content": "The largest mammal, the blue whale, is typically found in all of the world's oceans, but it is most commonly found in the open ocean, particularly in the Atlantic, Pacific, and Indian Oceans.\n\nHere are some specific locations where blue whales have been spotted:\n\n* The Gulf of California, Mexico\n* The coast of South Africa\n* The waters off Western Australia\n* The Pacific Ocean, particularly around Hawaii and the Mariana Islands"
+    }
+]
