@@ -34,15 +34,15 @@ class BoundedMemoryAssistant:
     self.add_message(role="user",content=user_input)
     try:
       # print("line 34")
-      stream = self.client.chat( # just returns the generator object
+      stream = self.client.chat( 
         model=MODEL_NAME,
-        stream=True,
+        stream=True, # True karne se->just returns the generator object
         messages=self.history,
         options={"temperature": DEFAULT_TEMPERATURE},
       )
       response=""
       print("AI:",end=" ")
-      for chunk in stream:
+      for chunk in stream: # if stream gen has any type of issue it is raised_here
           token = chunk["message"]["content"]
           print(token, flush=True, end="")
           response += token
