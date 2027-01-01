@@ -12,7 +12,7 @@ def run_query(query:str)->None:
         tools = [FILE_READ_TOOL_SCHEMA],
     )
     
-    if response.get("message", {}).get("tool_calls"):
+    if response["message"].get("tool_calls"):
         print(response.get("message", {}).get("tool_calls"))
         for tool in response["message"]["tool_calls"]:
             function_name = tool["function"]["name"]  # read_text_file
@@ -26,7 +26,7 @@ def run_query(query:str)->None:
     else:
         print("AI:",response["message"]["content"])
         
-if __name__ =="__main__":
+if __name__ == "__main__":
     while True:
         ip = input("user: ").strip().lower()
         if(ip=="exit"):
