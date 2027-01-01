@@ -21,20 +21,26 @@ with open(config_file_path, "r") as f:
   loaded_config = json.load(f)
 
 def log_execution(query:str, duration:int)-> None:
-  log_entry = {
-    "timestamp": datetime.now().isoformat(),
-    "status": "SUCCESS",
-    "prompt_used": query,
-    "duration_seconds": duration,  # Placeholder for duration
-  }
-  logs=[]
-  if(log_file_path.is_file()):
-    with open(log_file_path, "r") as f:
-      logs=json.load(f)
-  
-  logs.append(log_entry)
-  with open(log_file_path, "w") as f:
-    json.dump(logs, f, indent=4)
+  try:
+    log_entry = {
+      "timestamp": datetime.now().isoformat(),
+      "status": "SUCCESS",
+      "prompt_used": query,
+      "duration_seconds": duration,  # Placeholder for duration
+    }
+    logs=[]
+    try:
+      if(log_file_path.is_file()):
+            with open(log_file_path, "r") as f:
+              logs=json.load(f)
+    except Exception as e:
+      print(f"Error reading log file: {e}")
+    
+    logs.append(log_entry)
+    with open(log_file_path, "w") as f:
+      json.dump(logs, f, indent=4)
+  except Exception as e:
+    print(f"Error logging execution: {e}")
     
 def run_query(query:str)-> None:
   client = Client()

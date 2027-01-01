@@ -1,0 +1,121 @@
+//Plan
+1. single tool made for reading text from a file + LLM
+2. LLM tools can access only ./WORKSPACE_DIR/ for files
+3. we make tool schema, pass the tool to the model
+4. we self evaluate the response,
+4.1 if tools are called, manually run the specific tools 
+4.2 else print the response directly if no tools needed by LLM
+5. we are just printing tool result directly
+---------------------------------------------------------------------
+
+LLM --> interaction -->
+local disk --> connection -->
+Action --> Tool (function calling)
+
+import os
+
+DIR="./1"
+def read_text_file(filename:str)-> str:
+    try:
+
+FILE_READ_TOOL_SCHEMA={
+    "type":"function",
+    "function":{
+        "name":"read_text_file",
+        "description":"Read files and returns text content",
+        "parameters":{
+            "type":"object",
+            "properties":{            ->Map of argument names to their types
+                "filename":{
+                    "type":"string",
+                    "description":"The name of the file"
+                }
+            },
+            "required":["filename"],  ->List of mandatory argument names.
+            "additionalProperties": False ->Optional false to block unexpected keys.
+        }
+    }
+}
+
+def read_text_file(filename:str)->str:
+    try:
+        safe_path=os.path.abspath(os.path.join(WORKSPACE_DIR,filename
+        if not safe_path.startswith(os.path.abspath(WORKSPACE_DIR))
+            return "Error"
+            # complete this
+        with open()
+
+
+from ollama import Client
+
+client =Client(host="http://localhost:")
+def summarise_file(filename:str,file_text:str):
+    prompr=f"Here is content of `{filename}` provide a summaru in 3 l
+
+    response=client.chat(
+
+    )
+
+    return
+
+
+----------------------------------------
+import os
+
+WORKSPACE_DIR = "./workspace"
+
+
+def read_text_file(filename: str) -> str:
+    safe_path = os.path.abspath(os.path.join(WORKSPACE_DIR, filename))
+    if not os.path.exists(safe_path):
+        return f"Error: File `{filename}` not found!"
+    with open(safe_path, "r") as f:
+        return f.read()
+
+
+FILE_READER_TOOL_SCHEMA = {
+    "type": "function",
+    "function": {
+        "name": "read_text_file",
+        "description": "Read and return the complete text into 3 lines",
+        "parameter": {  # Note: screenshot has "parameter" (likely meant "parameters")
+            "type": "object",
+            "description": "Read and return the complete text into 3 lines",  # partially clipped on right
+        },
+        "required": ["filename"],
+    },
+}
+
+# Mapping schema -> name for python to find this
+TOOL_REGISTRY = {
+    "read_text_file": read_text_file
+}
+
+
+--------------------------------------------------------
+
+# main.py
+from ollama import Client
+from tools import FILE_READER_TOOL_SCHEMA, TOOL_REGISTRY
+
+client = Client(host="http://localhost:11434")
+user_prompt = "can you check what is written in notes.txt"
+
+response = client.chat(
+    model="llama3.2",
+    messages=[{"role": "user", "content": user_prompt}],
+    tools=[FILE_READER_TOOL_SCHEMA],  # Note: screenshot shows "tool=" (likely meant "tools=")
+)
+
+# step 2 -> check if the model decides to call the tool
+
+if response.get("message", {}).get("tool_calls"):
+    for tool in response["message"]["tool_calls"]:
+        function_name = tool["function"]["name"]  # read_text_file
+        arguments = tool["function"]["arguments"]  # args
+
+        # execute the function matching the name
+        tool_func = TOOL_REGISTRY[function_name]
+        tool_result = tool_func(**arguments)
+
+        print()

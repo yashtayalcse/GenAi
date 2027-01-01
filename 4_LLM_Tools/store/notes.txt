@@ -1,0 +1,2 @@
+Project Alpha Review Notes:
+Today we reviewed the initial tool-calling pipeline for our local AI assistant. Next steps include tightening the system prompt to avoid unnecessary file reads, testing path traversal guards inside the workspace directory, and adding clear fallback error handling for missing or unsupported files during user queries.
